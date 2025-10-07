@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(to bottom right, #ffe4ec, #d0f0fd);
+      font-family: 'Quicksand', sans-serif;
+      color: #444;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      color: #ff5d8f;
+    }
+
+    .heart {
+      font-size: 2em;
+      animation: pulse 1.5s infinite;
+      color: #ff5d8f;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .note {
+      background: #fff8fc;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 700px;
+      box-shadow: 0 10px 20px rgba(255, 182, 193, 0.2);
+      min-height: 250px;
+    }
+
+    #typed-text {
+      font-size: 1.2em;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    /* Balloons and Hearts */
+    .float {
+      position: absolute;
+      bottom: -150px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    .balloon-shape {
+      width: 40px;
+      height: 60px;
+      background: pink;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+    }
+
+    .balloon-shape::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #999;
+      transform: translateX(-50%);
+    }
+
+    .heart-shape {
+      position: relative;
+      width: 25px;
+      height: 25px;
+      background: red;
+      transform: rotate(-45deg);
+    }
+
+    .heart-shape::before,
+    .heart-shape::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart-shape::before { top: -12px; left: 0; }
+    .heart-shape::after { left: 12px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Happy Birthday, Sweetheart 🎂</h1>
+    <div class="heart">💖</div>
+  </header>
+
+  <div class="note">
+    <p id="typed-text"></p>
+  </div>
+
+  <div class="footer">
+    Made with 💗 because you’re someone worth celebrating.
+  </div>
+
+  <!-- 🎈 Balloons + ❤️ Hearts -->
+  <script>
+    const colors = ['#FF8FC1', '#FFC0CB', '#FFD700', '#ADD8E6', '#FF69B4', '#FFB6C1', '#E6E6FA'];
+    const total = 35;
+
+    for (let i = 0; i < total; i++) {
+      let element = document.createElement('div');
+      element.classList.add('float');
+
+      // Randomly decide between heart or balloon
+      if (Math.random() > 0.5) {
+        element.classList.add('balloon-shape');
+      } else {
+        element.classList.add('heart-shape');
+      }
+
+      // Random position, color, and animation speed
+      element.style.left = Math.random() * 100 + 'vw';
+      element.style.animationDuration = (6 + Math.random() * 6) + 's';
+      element.style.background = colors[Math.floor(Math.random() * colors.length)];
+      element.style.transform = `scale(${0.8 + Math.random() * 1.2}) rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(element);
+    }
+  </script>
+
+  <!-- ⌨️ Typing Animation -->
+  <script>
+    const message = `Hey sweetheart 💗
+
+Today’s your day — your little reminder that the world feels lighter, kinder, and way more beautiful because you exist.
+
+You’ve got this rare calm energy that makes people feel seen, safe, and happy. And I just hope you never forget how incredible that is.
+
+Keep shining, keep laughing like you always do, and never let the world dull that glow.
+
+Happy Birthday again, honey. You’re genuinely one of a kind.
+
+— Yours, Suyash`;
+
+    const typedText = document.getElementById('typed-text');
+    let i = 0;
+
+    function typeWriter() {
+      if (i < message.length) {
+        typedText.innerHTML += message.charAt(i) === '\n' ? '<br><br>' : message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 15);
+      }
+    }
+
+    window.onload = typeWriter;
+  </script>
+
+</body>
+</html>
+
